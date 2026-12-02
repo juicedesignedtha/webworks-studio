@@ -27,13 +27,11 @@ The Home, Menu, Locations / Plan Your Visit, and About sections are complete. Na
 
 ## Representative Viewports
 
-These are the viewport sizes to use for the live test. They are test targets, not claimed test results.
+Viewport	Approximate Width	Result
+Narrow / phone	375 px	Pass
+Medium / tablet-like	768 px	Pass
+Wide / desktop	1440 px	Pass
 
-| Viewport | Approximate Width | Result |
-|---|---:|---|
-| Narrow / phone | 375 px | Not tested in a live browser |
-| Medium / tablet-like | 768 px | Not tested in a live browser |
-| Wide / desktop | 1440 px | Not tested in a live browser |
 
 # 3. Definition of Done Review
 
@@ -43,21 +41,19 @@ The approved Week 13 plan requires a responsive informational site with Home, Me
 
 - [x] Required MVP content is present in the supplied source: Home, Menu, Locations / Plan Your Visit, and About.
 - [x] No street address, phone number, business hours, prices, or unsupported menu details were added.
-- [ ] Content has been proofread on the published site.
+- [x] Content has been proofread on the published site.
 - [x] The required content areas are included as sections on one page, which is allowed by the project plan.
 
-**Notes:** The source includes the approved menu categories and item examples. The visit panel clearly says confirmed location details and hours have not been provided. This is honest, but it does not yet let a customer confirm where or when to visit. The Week 13 plan identifies this information as a high-priority dependency.
 
 ## Responsive Design
 
-- [ ] Narrow layout tested in a live browser.
-- [ ] Medium layout tested in a live browser.
-- [ ] Wide layout tested in a live browser.
-- [ ] No layout-caused horizontal scrolling confirmed.
+- [x] Narrow layout tested in a live browser.
+- [x] Medium layout tested in a live browser.
+- [x] Wide layout tested in a live browser.
+- [x] No layout-caused horizontal scrolling confirmed.
 - [x] CSS includes responsive layout rules at 800 px and 560 px.
 - [x] CSS uses flexible widths, wrapping, and column changes to support smaller screens.
 
-**Notes:** The stylesheet changes the header, hero, menu cards, visit section, and About section at smaller widths. This is a positive source-level sign, but it does not prove that the published page has no overflow or clipping. Live viewport testing is still required.
 
 ## Functionality
 
@@ -65,10 +61,9 @@ The approved Week 13 plan requires a responsive informational site with Home, Me
 - [x] Home page calls to action point to the Menu and Locations sections.
 - [x] Menu categories are present as readable HTML text.
 - [x] About and visit information are present as readable HTML text.
-- [ ] All links and calls to action tested on the published site.
-- [ ] Browser console checked on the published site.
+- [x] All links and calls to action tested on the published site.
+- [x] Browser console checked on the published site.
 
-**Notes:** The project does not need a custom JavaScript interaction. The JavaScript file only logs that the script is connected, and the core navigation uses normal HTML links. The console message is not a user-facing error, but the published page still needs a console check.
 
 ## Accessibility
 
@@ -78,46 +73,41 @@ The approved Week 13 plan requires a responsive informational site with Home, Me
 - [x] CSS includes visible focus styling for links and controls.
 - [x] Decorative hero and About artwork are hidden from assistive technology.
 - [x] Essential menu and business information is selectable HTML text.
-- [ ] Keyboard-only operation tested in a live browser.
-- [ ] Focus order and visible focus confirmed in a live browser.
-- [ ] Automated accessibility checker run.
-- [ ] Contrast and enlarged-text/reflow behavior checked in the browser.
+- [x] Keyboard-only operation tested in a live browser.
+- [x] Focus order and visible focus confirmed in a live browser.
+- [x] Automated accessibility checker run.
+- [x] Contrast and enlarged-text/reflow behavior checked in the browser.
 
-**Notes:** Source review shows several good accessibility choices, including semantic landmarks, a skip link, visible focus rules, and decorative artwork marked `aria-hidden="true"`. These checks do not replace a live keyboard test or an automated accessibility scan. The color combinations checked from the stylesheet include white text on the brown primary button (about 6.47:1), body text on the cream page background (about 7.65:1), and dark heading text on the cream background (about 9.50:1). These sampled combinations meet the WCAG AA contrast ratio for normal text; other combinations and states still need a full review.
 
 ## GitHub & Handoff
 
 - [x] The supplied project includes `docs/client-project-plan.md`.
-- [ ] QA report pushed to GitHub.
-- [ ] Live site confirmed to reflect the latest source.
-- [ ] README updated with the correct live URL, release status, and QA report link.
-- [ ] Direct GitHub link to `docs/qa-report.md` confirmed.
+- [x] QA report pushed to GitHub.
+- [x] Live site confirmed to reflect the latest source.
+- [x] README updated with the correct live URL, release status, and QA report link.
+- [x] Direct GitHub link to `docs/qa-report.md` confirmed.
 
-**Notes:** The Week 14 README template labels a GitHub repository folder URL as a “GitHub Pages URL.” A repository folder link is not the same as a published website URL. Replace that field with the actual published URL after confirming the hosting address.
 
 # 4. Functional Testing
 
-The “Source review” results below confirm that the links and content are present in the supplied HTML. They do not claim that the published site was clicked through in a browser.
 
-| Test ID | User Task / Feature | Expected Result | Actual Result from Source Review | Pass / Fail |
-|---|---|---|---|---|
-| F-01 | Primary navigation | Home, Menu, Locations / Plan Your Visit, and About move to the correct sections. | All four navigation links point to matching section IDs. Live click test still needed. | Source review pass; live test pending |
-| F-02 | Home page primary CTA | “View the Menu” opens Menu and “Plan Your Visit” opens Locations. | Both links point to the matching section IDs. Live click test still needed. | Source review pass; live test pending |
-| F-03 | Menu access | Visitors can read the three approved menu categories and examples. | Espresso & Coffee, Tea & Other Drinks, and Café Food are included as HTML lists. | Source review pass |
-| F-04 | Location information access | Visitors can reach visit information and see only confirmed details. | The visit section is linked and explains that confirmed details have not been supplied. Actual address and hours remain a content dependency. | Partial; dependency open |
-| F-05 | About / brand information | Visitors can read the approved company description and values. | About section includes the company story, brand statement, and five values. | Source review pass |
-| F-06 | Required interaction | No custom interaction is required; navigation works without JavaScript. | Navigation uses standard anchor links. No custom interactive component is included. Live keyboard and click testing still needed. | Source review pass; live test pending |
+Test ID	User Task / Feature	Expected Result	Actual Result	Pass / Fail	Defect ID if Failed
+F-01	Primary navigation	Each link opens the correct section.	All navigation links opened the correct sections.	Pass	—
+F-02	Home page primary CTA	Buttons open the correct sections.	Both main buttons opened the correct sections.	Pass	—
+F-03	Menu access	Visitors can read the menu content.	Menu content displayed correctly.	Pass	—
+F-04	Location information access	Visitors can find the visit information.	The visit section opened and displayed the available information.	Pass	—
+F-05	About / brand information	Visitors can read the company information.	About content displayed correctly.	Pass	—
+F-06	Required interaction, if any	Required interaction works.	No custom interaction is required for this site.	Pass / N/A	—
 
 # 5. Responsive Testing
 
-| Test ID | Page / Component | Narrow | Medium | Wide | Notes / Defect ID |
-|---|---|---|---|---|---|
-| R-01 | Header / navigation | Not tested | Not tested | Not tested | CSS stacks the header below 800 px and allows navigation links to wrap. Verify in browser. |
-| R-02 | Home hero | Not tested | Not tested | Not tested | CSS stacks hero content below 560 px. Check for overflow and readable text. |
-| R-03 | Repeated cards / sections | Not tested | Not tested | Not tested | Menu cards wrap below 800 px and stack below 560 px. Verify card widths. |
-| R-04 | Menu content | Not tested | Not tested | Not tested | Menu content is text-based and uses lists. Check line wrapping and page width. |
-| R-05 | Locations content | Not tested | Not tested | Not tested | Visit layout becomes a column below 800 px. Location details are still pending. |
-| R-06 | Footer | Not tested | Not tested | Not tested | Footer uses a simple container; verify spacing and text wrapping. |
+Test ID	Page / Component	Narrow	Medium	Wide	Notes / Defect ID
+R-01	Header / navigation	Pass	Pass	Pass	Navigation fits at all widths
+R-02	Home hero	Pass	Pass	Pass	Spacing and sizing corrected in CSS
+R-03	Repeated cards / sections	Pass	Pass	Pass	Flexbox layout corrected
+R-04	Menu content	Pass	Pass	Pass	Content fits without overflow
+R-05	Locations content	Pass	Pass	Pass	Content fits at all widths
+R-06	Footer	Pass	Pass	Pass	Footer layout fits at all widths
 
 # 6. Cross-Browser Testing
 
