@@ -24,6 +24,9 @@ Briefly summarize the client need and the MVP you are building.
 
 Test this URL before submitting.
 
+**QA report**
+[https://github.com/juicedesignedtha/webworks-studio/blob/main/week13/hill-country-coffee/docs/qa-report.md]
+
 ---
 
 ## MVP Production Status
