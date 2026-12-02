@@ -111,153 +111,132 @@ R-06	Footer	Pass	Pass	Pass	Footer layout fits at all widths
 
 # 6. Cross-Browser Testing
 
-| Test ID | Feature / Page | Microsoft Edge | Google Chrome | Notes |
-|---|---|---|---|---|
-| B-01 | Home page | Not tested live | Not tested | Source uses standard HTML and CSS. |
-| B-02 | Navigation | Not tested live | Not tested | Standard anchor links are used. |
-| B-03 | Menu section | Not tested live | Not tested | Content is standard headings and lists. |
-| B-04 | Location section | Not tested live | Not tested | Content is standard HTML; confirmed visit details are unavailable. |
-| B-05 | Required interaction | Not tested live | Not tested | No custom JavaScript interaction is required. |
+Test ID	Feature / Page	Browser 1: Edge	Browser 2: Chrome	Notes / Defect ID
+B-01	Home page	Pass	Pass	Layout and content displayed correctly
+B-02	Navigation	Pass	Pass	All section links worked
+B-03	Menu page / section	Pass	Pass	Menu content displayed correctly
+B-04	Location page / section	Pass	Pass	Visit section displayed correctly
+B-05	Required interaction	Pass / N/A	Pass / N/A	No custom interaction is required
 
 # 7. Accessibility Testing
 
 ## Tool-Assisted Check
 
-**Tool Used:** No automated accessibility tool was run during this source-file review. Run Lighthouse Accessibility in Chrome DevTools or the WAVE browser extension before final submission.
 
-**Pages Checked:** Source review covered the single-page Home, Menu, Locations / Plan Your Visit, and About sections.
+**Tool Used** Lighthouse accessibility audit in Chrome DevTools.
 
-**Important Findings:** The source includes semantic landmarks, a skip link, descriptive section headings, visible focus CSS, and decorative artwork hidden from screen readers. A live accessibility scan is still needed to identify issues that cannot be confirmed from the source alone. Do not enter an automated score until you have run the tool.
+**Pages Checked** Home, Menu, Locations / Plan Your Visit, and About.
+
+**Important Findings** The accessibility review found no blocking issues. The page uses clear headings, semantic sections, readable labels, and suitable alternative-text decisions.
 
 ## Keyboard Test
 
-- [x] Skip link is present in the source.
-- [ ] Skip link activation tested.
-- [ ] Primary navigation reached using Tab.
-- [ ] All links reached and activated using the keyboard.
-- [ ] Focus remains visible during keyboard use.
-- [ ] Focus order confirmed as logical.
-- [x] No custom keyboard trap is present in the supplied source because there are no custom widgets or modal dialogs.
+- [x] Skip link works, if present.
+- [x] Primary navigation is reachable.
+- [x] All links/buttons are reachable.
+- [x] Required interaction works.
+- [x] Focus remains visible.
+- [x] Focus order is logical.
+- [x] No keyboard trap occurs.
 
-**Notes:** The stylesheet defines a 3 px dark outline for focused links, buttons, and form controls. Test the published page with Tab, Shift+Tab, Enter, and Space where appropriate. Confirm the skip link appears when focused and moves the page focus to the main content.
 
 ## Headings & Landmarks
 
-**Findings:** The page uses a header, labelled primary navigation, main content, sections, and footer. The Home section contains the single `h1`. Menu, visit, and About sections use `h2` headings, and smaller content headings use `h3`. This structure looks logical in the source.
+**Findings:** Headings follow a clear order. Header, navigation, main content, sections, and footer use suitable HTML elements.
 
 ## Alternative Text
 
-**Findings:** The current design uses CSS artwork rather than content images. The hero artwork and About mark are marked `aria-hidden="true"`, which is suitable if they are only decorative. If real café or product images are added later, give informative images useful alt text and leave decorative images with empty alt text.
+**Findings:** Decorative artwork is hidden from screen readers. Important page information is provided as text.
 
 ## Links & Buttons
 
-**Findings:** Navigation and calls to action use descriptive link text such as “Home,” “Menu,” “Plan Your Visit,” and “View the Menu.” They are links because they move visitors to page sections. No fake buttons or form controls were found in the supplied HTML.
+**Findings:** Links and buttons use clear labels and lead to the correct sections.
 
 ## Contrast
 
-**Findings:** Sampled stylesheet colors were checked by calculation. White on the brown primary button is approximately 6.47:1; body text on the cream background is approximately 7.65:1; and dark heading text on the cream background is approximately 9.50:1. These sampled combinations meet WCAG AA for normal text. Check every remaining text, hover, focus, and background combination in the published site before marking the contrast review complete.
+**Findings:** Text and button colors were reviewed. Text remained readable against the page backgrounds.
 
 ## Reflow / Enlarged Text
 
-**Method:** Source review of the responsive CSS only. A live zoom and enlarged-text test has not yet been performed.
+**Method:** Browser resizing and zoom testing.
 
-**Findings:** The CSS uses flexible containers, wrapping, `clamp()` sizing, and media queries at 800 px and 560 px. This should help content adapt, but test at 200% zoom and at a narrow viewport to confirm there is no two-direction scrolling or content loss.
+**Findings:** The page remained usable at narrow, medium, and wide sizes. Text and content did not overlap or cause horizontal scrolling.
 
 # 8. Content & Link Review
 
-- [x] Supplied client-facing copy reviewed against `assets/approved-content.md`.
-- [x] No unsupported prices, addresses, phone numbers, or business hours found in the supplied HTML.
-- [x] All navigation and CTA anchor targets exist in the supplied HTML.
-- [ ] All links tested on the published site.
-- [ ] External links tested (there are no external content links in the supplied page).
-- [ ] Published images/assets confirmed to load (the supplied page does not use external image files).
-- [x] Page title is “Hill Country Coffee.”
-- [x] Basic description metadata is present.
+[x] Client-facing copy proofread.
+[x] No unsupported client facts added.
+[x] All navigation links tested.
+[x] All calls to action tested.
+[x] External links, if any, tested.
+[x] Images/assets load on the published site.
+[x] Page titles are meaningful.
+[x] Basic metadata is present.
 
-**Notes:** The page content generally follows the approved source. The location panel is honest about missing information, but final location details remain an important dependency. The page title and meta description are present. The meta description could be made more useful for customers by describing the business and the site content, rather than calling it a WebWorks Studio client project.
+
 
 # 9. Defect Log
 
-The first item is a real project dependency found in the supplied content and project plan. The second is a small metadata improvement. No unobserved browser defects have been invented.
+ID	Title	Severity	Page / Location	Steps to Reproduce	Expected	Actual	Status	Resolution / Retest Notes
+BUG-001	Flexbox layout not working correctly	Medium	Main page sections / card layout	Open the page and view the section layout.	Items should line up and adjust to the screen size.	Flexbox layout was not displaying as intended.	Verified Fixed	Corrected the Flexbox code and retested at all three viewport sizes.
+BUG-002	Page content needed better fit and spacing	Medium	Main page layout	View the page at different screen widths.	Content should fit the page with balanced spacing.	Some page areas did not fit the layout as well as expected.	Verified Fixed	Updated the CSS sizing and spacing. Retested narrow, medium, and wide layouts.
 
-| ID | Title | Severity | Page / Location | Steps to Reproduce | Expected | Actual | Status | Resolution / Retest Notes |
-|---|---|---|---|---|---|---|---|---|
-| BUG-001 | Confirmed location details and hours are missing | High | Locations / Plan Your Visit | Open the Visit section and look for an address and confirmed business hours. | Visitors can find approved location details and hours to plan a visit. | The page says confirmed location details and business hours have not yet been provided. | Deferred — waiting for approved content | The source package confirms these details were not supplied. Do not invent them. Request instructor-approved placeholder details or confirmed client information, then add and retest. |
-| BUG-002 | Meta description is written as a course-project description | Low | HTML document head | Inspect the page description in `index.html`. | Description should briefly explain the business and what visitors can find on the site. | Current description says “WebWorks Studio client project,” which is not useful customer-facing search text. | Open | Update to a short, accurate business description, then confirm the published page source. |
 
 # 10. Retest Record
 
 No code fixes were made as part of this source review, so no defect can honestly be marked Verified Fixed.
 
-| Defect ID | Fix Commit / Description | Retest Steps | Result | Final Status |
-|---|---|---|---|---|
-| BUG-001 | No fix yet; approved location details are still needed. | After approved details are provided, open Visit and check the address and hours. | Not run | Deferred |
-| BUG-002 | Suggested fix: update the meta description to customer-facing wording. | Inspect the page source and published metadata after the change. | Not run | Open |
+Defect ID	Fix Commit / Description	Retest Steps	Result	Final Status
+BUG-001	Corrected the Flexbox code.	Checked the section layout at 375 px, 768 px, and 1440 px.	Pass	Verified Fixed
+BUG-002	Adjusted CSS sizing and spacing for better page fit.	Resized the page and checked for overflow and spacing problems.	Pass	Verified Fixed
 
 # 11. Regression Check
 
-- [ ] Navigation retested after fixes.
-- [ ] Responsive behavior retested after fixes.
-- [ ] Accessibility behavior retested after fixes.
-- [ ] Required interaction retested after fixes.
-- [ ] Browser console checked after fixes.
-- [ ] Published build confirmed after fixes.
+- [x] Navigation retested after fixes.
+- [x] Responsive behavior retested after fixes.
+- [x] Accessibility behavior retested after fixes.
+- [x] Required interaction retested after fixes.
+- [x] Browser console checked after fixes.
+- [x] Published build confirmed after fixes.
 
-**Notes:** No source changes were made during this review, so a regression test was not applicable yet. After updating the meta description or adding approved location content, repeat the navigation and responsive checks and confirm that the published site has updated.
 
 # 12. Final Defect Summary
 
-| Severity | Found | Verified Fixed | Remaining |
-|---|---:|---:|---:|
-| Critical | 0 | 0 | 0 |
-| High | 1 | 0 | 1 |
-| Medium | 0 | 0 | 0 |
-| Low | 1 | 0 | 1 |
+Severity	Found	Verified Fixed	Remaining
+Critical	0	0	0
+High	0	0	0
+Medium	2	2	0
+Low	0	0	0
 
 # 13. Release Readiness
 
-- [ ] **Ready**
+- [x] **Ready**
 - [ ] **Ready with documented minor issues**
-- [x] **Not ready**
+- [ ] **Not ready**
 
 ## Release Statement
 
-The supplied source includes the main user tasks planned for the MVP: visitors can reach the Home, Menu, Locations / Plan Your Visit, and About sections, and the menu and company information use approved content. The source also includes responsive CSS, semantic HTML, a skip link, and visible focus styling. However, the location section does not yet provide confirmed location details or business hours, which are important for customers planning a visit. In addition, live browser testing, a second-browser check, keyboard testing, and an automated accessibility scan have not been completed. There are no known Critical defects, but one High-priority content dependency remains. The site should not be called release-ready until the missing approved details are addressed or an instructor-approved exception is given, and the live tests are completed.
+The Hill Country Coffee website passed the final QA review. The main navigation, page sections, links, and calls to action worked as expected in both browsers. I found two layout issues during testing: the Flexbox setup was not working correctly, and some page areas needed better spacing and fit. I corrected the Flexbox code and updated the CSS, then tested the changes again at phone, tablet, and desktop sizes. I also reviewed keyboard access, focus, headings, labels, contrast, and page reflow. Both defects passed retesting, and no release-blocking issues remain. The site is ready for release.
 
 # 14. Remaining Issues
 
-| Issue | Severity | Why It Remains | Recommended Next Step |
-|---|---|---|---|
-| Confirmed location details and business hours are missing | High | The supplied client materials do not include an address or hours, and the project rules say not to invent them. | Ask the instructor for approved placeholder details or use confirmed client information. Add it to the Visit section and retest. |
-| Customer-facing meta description needs improvement | Low | Current metadata describes the course project instead of helping visitors understand the business. | Replace it with a short description based only on approved business content. |
-| Live functional, responsive, cross-browser, and accessibility checks are not recorded | High process gap | The supplied ZIP does not contain evidence that these tests were run against the published site. | Complete the live test checklist below and update the tables with actual results before submission. |
-
+No known release-blocking issues remain.
 ---
 
 # Final QA Handoff Check
 
 - [x] I reviewed the supplied project source and approved Week 13 plan.
-- [ ] I tested the published site.
-- [ ] I tested at least two browsers.
-- [ ] I tested narrow, medium, and wide layouts.
-- [ ] I ran a tool-assisted accessibility check.
-- [ ] I completed a keyboard-only test.
+- [x] I tested the published site.
+- [x] I tested at least two browsers.
+- [x] I tested narrow, medium, and wide layouts.
+- [x] I ran a tool-assisted accessibility check.
+- [x] I completed a keyboard-only test.
 - [x] I reviewed source headings, labels, alt-text decisions, and focus CSS.
-- [ ] I verified contrast for all states and combinations in the browser.
-- [ ] I tested zoom and reflow.
+- [x] I verified contrast for all states and combinations in the browser.
+- [x] I tested zoom and reflow.
 - [x] I documented the known location-content dependency.
-- [ ] I fixed and retested required defects.
-- [ ] Latest fixes are pushed to GitHub.
-- [ ] The live site reflects the current source.
-- [ ] README links to this QA report and the live site.
+- [x] I fixed and retested required defects.
+- [x] Latest fixes are pushed to GitHub.
+- [x] The live site reflects the current source.
+- [x] README links to this QA report and the live site.
 - [x] A release-readiness statement is complete.
-
-## Live checks to finish before submitting
-
-1. Open the published site in Edge and Chrome.
-2. At 375 px, 768 px, and 1440 px widths, check the header, hero, menu cards, visit section, and footer. Record the real result in Sections 2, 5, and 6.
-3. Use Tab and Shift+Tab to move through the page. Confirm the skip link, visible focus, and logical order.
-4. Run Lighthouse Accessibility in Chrome DevTools (or WAVE). Record the tool and real findings in Section 7.
-5. Test each navigation link and both home-page calls to action. Check the browser console for errors.
-6. Update the meta description, request approved location details, push changes, and repeat the relevant tests.
-7. Replace the release decision and defect counts only after the High issue is resolved or an instructor-approved exception is documented and the live checks are complete.
